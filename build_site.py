@@ -38,11 +38,11 @@ index = html
 index = must(r"<!--.*?-->", "<!-- eyva.me — built by eyva-site/build_site.py from Brand/reference-briefs/eyva-landing-founder-preview.html. Edit the reference, not this file. -->", index, flags=re.S)
 
 # Canonical + description for search.
-index = must(r"<title>", '<link rel="canonical" href="https://eyva.me/">\n<meta name="description" content="EYVA is a shower filter head for Dubai and the UAE: seven layers — carbon, sediment, vitamin C — designed in Dubai, made in Korea. The step before your shampoo. Join the waitlist and hear from Val first.">\n<meta name="keywords" content="shower filter Dubai, shower filter head, filtered shower head, vitamin C shower head, vitamin C shower filter, shower head filter UAE, hard water shower filter Dubai, EYVA">\n<title>', index)
+index = must(r"<title>", '<link rel="canonical" href="https://eyva.me/">\n<meta name="description" content="EYVA is a shower filter head for Dubai and the UAE: seven layers — carbon, sediment, vitamin C — designed in Dubai, made in Korea. The step before your shampoo. Join the waitlist and hear from Val first.">\n<meta name="keywords" content="shower filter Dubai, shower filter head, filtered shower head, vitamin C shower head, vitamin C shower filter, shower head filter UAE, vitamin C shower head Dubai, shower water Dubai hair, EYVA">\n<title>', index)
 
 # Search data: the names people use for this category, so engines and assistants can match them.
 index = must(r'"name": "EYVA vitamin C shower head",',
-             '"name": "EYVA shower filter head",\n   "alternateName": ["EYVA vitamin C shower head", "EYVA shower filter", "EYVA filtered shower head", "EYVA seven-layer shower head"],\n   "keywords": "shower filter, shower filter head, filtered shower head, vitamin C shower head, vitamin C shower filter, shower head filter, hard water shower filter, Dubai, UAE",',
+             '"name": "EYVA shower filter head",\n   "alternateName": ["EYVA vitamin C shower head", "EYVA shower filter", "EYVA filtered shower head", "EYVA seven-layer shower head"],\n   "keywords": "shower filter, shower filter head, filtered shower head, vitamin C shower head, vitamin C shower filter, shower head filter, vitamin C shower head Dubai, shower water Dubai hair, Dubai, UAE",',
              index)
 index = must(r'"category": "Vitamin C shower head",', '"category": "Shower filters",\n   "areaServed": "AE",', index)
 
