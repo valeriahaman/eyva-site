@@ -18,11 +18,11 @@ var WA_LINK = 'https://wa.me/message/2I2I2EMSKYAVA1';
 // Scroll-reveal switch: hide the .reveal blocks only if the reveal script can run, and show
 // everything again if it has not started within three seconds.
 (function(root){
-  var REVEAL_FAILSAFE_MS=3000;
+  var REVEAL_FALLBACK_MS=3000;
   try{
     if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     root.classList.add('js');
-    setTimeout(function(){ if(!window.eyvaReveal) root.classList.remove('js'); }, REVEAL_FAILSAFE_MS);
+    setTimeout(function(){ if(!window.eyvaReveal) root.classList.remove('js'); }, REVEAL_FALLBACK_MS);
   }catch(err){ root.classList.remove('js'); }
 })(document.documentElement);
 </script>
@@ -76,6 +76,22 @@ var WA_LINK = 'https://wa.me/message/2I2I2EMSKYAVA1';
    "mainEntity": [
     {
      "@type": "Question",
+     "name": "Isn't Dubai's water hard?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. DEWA publishes its water figures every year in its Sustainability Report. The 2025 edition, page 58, \"DEWA Jebel Ali Power Station Potable Water Specification\", gives the typical figures for the water leaving the plant: total hardness 60.7 mg/L, which is soft by the usual scale (water is called hard above about 120, and Paris and London sit around 250 to 300 [Thames Water link] [Eau de Paris link]); and a pH of 8.21. pH is the scale that tells you whether something is acidic or alkaline: 7 is neutral, below 7 is acidic, above 7 is alkaline. Your hair is naturally on the acidic side, around 4.5 to 5.5, which is the state shampoo bottles call pH balanced. Dubai's water, at 8.21, is on the alkaline side, so every shower pushes your hair away from the state it's meant to be in. That, with the disinfectant that gets the water through the pipes, the warm tank on the roof and the heat, is what your hair is reacting to. Not minerals. The \"hard water\" line on filter boxes is a story brought over from Europe. Source: DEWA Sustainability Report 2025, p. 58."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it soften the water?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The water is already soft, and no shower filter can soften water anyway; that takes a different machine under the sink. EYVA takes out the disinfectant and the grit, and makes the water slightly more acidic, the side your hair is naturally on."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Is it a shower filter?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -88,14 +104,6 @@ var WA_LINK = 'https://wa.me/message/2I2I2EMSKYAVA1';
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "It's designed to fit the shower hose you already have. Nothing is plumbed or installed — you unscrew your current head and screw EYVA on by hand. We'll confirm the fitting on the final unit before it goes on sale."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Will it make the water softer?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "It makes the water feel softer on your hair and skin. Two sediment layers catch rust and particles from the pipes, and carbon, twice, takes up chlorine. The dissolved minerals in water pass through any shower head, this one included."
      }
     },
     {
@@ -167,15 +175,15 @@ var WA_LINK = 'https://wa.me/message/2I2I2EMSKYAVA1';
      "name": "Why has my hair changed since I moved to Dubai?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "It wasn't your shampoo. It was the water. The water here starts as the sea. The salt is taken out, it travels and sits in tanks before it reaches your building, and it is treated to be safe. Safe is not the same as soft. EYVA is the step in between."
+      "text": "It wasn't your shampoo. It was the water. The water here starts as the sea. The salt is taken out, a disinfectant is added so it gets through the pipes, and it sits in the tank on your roof. It isn't hard water; it's on the alkaline side, and your hair is naturally on the acidic side. EYVA is the step in between."
      }
     },
     {
      "@type": "Question",
-     "name": "Does a vitamin C shower head help with hard water hair?",
+     "name": "Does a vitamin C shower head help with Dubai water?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "EYVA makes the water feel softer on your hair and skin. Two sediment layers catch rust and particles from the pipes, carbon, twice, takes up chlorine, and the vitamin C disc, last, neutralises chlorine. It doesn't change the minerals dissolved in the water: they pass through any shower head, this one included. Results vary with hair, skin and water."
+      "text": "Dubai's water isn't hard: it's on the alkaline side, and it carries a disinfectant. In EYVA, carbon, twice, takes out the disinfectant, two sediment layers catch the grit, and the vitamin C, last, makes the water slightly more acidic, the side your hair is naturally on. It doesn't change the minerals dissolved in the water. Results vary with hair, skin and water."
      }
     },
     {
@@ -183,7 +191,7 @@ var WA_LINK = 'https://wa.me/message/2I2I2EMSKYAVA1';
      "name": "Is Dubai tap water bad for hair and skin?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. The water here is treated to be safe, and it is. Safe is not the same as soft. It starts as the sea, the salt is taken out, and it sits in tanks before it reaches your building. You feel it in your hair. You feel it on your skin. EYVA is the step in between."
+      "text": "It isn't bad. It's on the wrong side for hair. It starts as the sea, the salt is taken out, a disinfectant is added so it gets through the pipes, and it sits in the tank on your roof. It's on the alkaline side; your hair is naturally on the acidic side. You feel it in your hair. You feel it on your skin. EYVA is the step in between."
      }
     },
     {
@@ -191,7 +199,7 @@ var WA_LINK = 'https://wa.me/message/2I2I2EMSKYAVA1';
      "name": "What is the difference between a shower filter and a water softener?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "A water softener changes the minerals dissolved in the water. EYVA doesn't: the dissolved minerals pass through any shower head, this one included. In its two parts, two sediment layers catch rust and particles from the pipes, and carbon, twice, takes up chlorine. It makes the water feel softer on your hair and skin."
+      "text": "A water softener changes the minerals dissolved in the water. EYVA doesn't: the dissolved minerals pass through any shower head, this one included. In its two parts, two sediment layers catch rust and particles from the pipes. It takes out the disinfectant and the grit, and makes the water slightly more acidic, the side your hair is naturally on."
      }
     }
    ]
@@ -474,13 +482,16 @@ footer .legal{grid-column:1/-1;margin-top:10px;font-size:13px;line-height:1.5;co
       <span class="eyebrow">The water</span>
       <h2 style="margin-top:16px">It wasn't your shampoo. It was the water.</h2>
       <p style="margin-top:26px;max-width:480px">You changed the shampoo. You added a mask. You booked the treatment. None of it touched what happens before the shampoo goes on.</p>
-      <p class="closing">Safe is not the same as soft. EYVA is the step in between.</p>
+      <p class="closing">Match the water to you. EYVA is the step in between.</p>
     </div>
-    <div class="steps reveal">
-      <div class="step"><b>1</b><div><h3>The sea</h3><p>The water here starts as the sea.</p></div></div>
-      <div class="step"><b>2</b><div><h3>The salt</h3><p>The salt is taken out, so it can be used at all.</p></div></div>
-      <div class="step"><b>3</b><div><h3>The tanks</h3><p>It travels, and it sits in tanks before it reaches your building.</p></div></div>
-      <div class="step"><b>4</b><div><h3>Treated</h3><p>It is treated to be safe. Not to be soft.</p></div></div>
+    <div class="reveal">
+      <div class="steps">
+        <div class="step"><b>1</b><div><h3>The sea</h3><p>Your water came from the sea.</p></div></div>
+        <div class="step"><b>2</b><div><h3>The salt</h3><p>The salt was taken out, a little mineral was put back, and a disinfectant was added so it gets through the pipes and the tank to your shower.</p></div></div>
+        <div class="step"><b>3</b><div><h3>The tank</h3><p>Then it sat in the tank on your roof.</p></div></div>
+        <div class="step"><b>4</b><div><h3>The shower</h3><p>Then it came out of your shower.</p></div></div>
+      </div>
+      <p style="margin-top:26px">It isn't hard water. By DEWA's own numbers, Dubai's water is soft. The problem is something else. Your hair is naturally slightly acidic; that's its healthy state, the one shampoo bottles call pH balanced. Dubai's water is the opposite, on the alkaline side. So every shower pushes your hair away from the state it's meant to be in, and the disinfectant, the warm tank and the heat do the rest. Water your hair was made for.</p>
     </div>
   </div>
 </section>
@@ -500,6 +511,7 @@ footer .legal{grid-column:1/-1;margin-top:10px;font-size:13px;line-height:1.5;co
       <span class="eyebrow">In Val's words</span>
       <p style="margin-top:18px">I&#8217;ve lived in Dubai for fourteen years. Every time I washed my hair in a hotel abroad, I noticed. I blamed my products for years. I tried several filters, and none of them gave me my hair back.</p>
       <p>So I researched, tested, and kept the one I could not stop using. My hair is softer after washing. It combs without anything in it. That's how I knew it would become EYVA. My natural curls came back — the way they only ever did when I washed my hair abroad, in Switzerland. My skin is less dry — not fixed, less dry. I'm telling you that because it's true.</p>
+      <p>Smooth instead of rough. Shiny instead of dull. Curls that stay together instead of falling apart. That's what I felt once the water was on my hair's side instead of against it.</p>
       <p>That's why the sixty days exist. I'm not asking you to believe me. Use it, and decide with your own hair.</p>
       <p style="margin-top:22px"><a href="#join" class="btn ghost">Hear from Val first</a></p>
     </div>
@@ -515,6 +527,7 @@ footer .legal{grid-column:1/-1;margin-top:10px;font-size:13px;line-height:1.5;co
       <h2 style="margin:16px 0 26px">You know exactly what is inside.</h2>
       <p>Most vitamin C shower heads are a single disc. EYVA was built as two parts, so the water meets seven layers, in order, before it ever reaches you.</p>
       <p>Carbon, twice. Sediment, twice. A fine mesh, twice. Vitamin C once, last, in the final centimetres before your skin. Nothing hidden, nothing proprietary. Every layer is named here and named again on the box.</p>
+      <p>Carbon goes first for a reason. It takes the disinfectant out before the water reaches the vitamin C. So the vitamin C isn't used up fighting chlorine. It goes into the water instead, where it does the thing you feel.</p>
     </div>
 
     <!-- Layer lists with each layer's job, worded by Val on 25 Nov 2026. Do not change them without her word. -->
@@ -539,7 +552,7 @@ footer .legal{grid-column:1/-1;margin-top:10px;font-size:13px;line-height:1.5;co
           <li>A mesh: catches what the handle let through.</li>
           <li>A second disc of activated carbon fibre: chlorine, again.</li>
           <li>A sediment ring.</li>
-          <li>The vitamin C disc, eighteen grams, with glycerin, jojoba oil, centella asiatica and collagen beside it: neutralises the last of the chlorine, in the final centimetres before your skin.</li>
+          <li>Vitamin C, last. It neutralises the disinfectant, and it makes the water slightly more acidic, the side your hair is naturally on. So the water that touches your hair last is the water your hair is made for. Eighteen grams of vitamin C, with glycerin, jojoba oil, centella asiatica and collagen beside it.</li>
         </ol>
       </div>
     </div>
@@ -646,9 +659,10 @@ footer .legal{grid-column:1/-1;margin-top:10px;font-size:13px;line-height:1.5;co
     <span class="eyebrow">Questions</span>
     <h2 style="margin-top:16px">Asked plainly, answered plainly.</h2>
     <div class="faq-list">
+      <details><summary>Isn't Dubai's water hard?</summary><p>No. DEWA publishes its water figures every year in its Sustainability Report. The 2025 edition, page 58, "DEWA Jebel Ali Power Station Potable Water Specification", gives the typical figures for the water leaving the plant: total hardness 60.7 mg/L, which is soft by the usual scale (water is called hard above about 120, and Paris and London sit around 250 to 300 [Thames Water link] [Eau de Paris link]); and a pH of 8.21. pH is the scale that tells you whether something is acidic or alkaline: 7 is neutral, below 7 is acidic, above 7 is alkaline. Your hair is naturally on the acidic side, around 4.5 to 5.5, which is the state shampoo bottles call pH balanced. Dubai's water, at 8.21, is on the alkaline side, so every shower pushes your hair away from the state it's meant to be in. That, with the disinfectant that gets the water through the pipes, the warm tank on the roof and the heat, is what your hair is reacting to. Not minerals. The "hard water" line on filter boxes is a story brought over from Europe.</p> <p><small>Source: <a href="https://www.dewa.gov.ae/en/consumer/Sustainability/sustainability-reports">DEWA Sustainability Report 2025, p. 58</a>.</small></p></details>
+      <details><summary>Does it soften the water?</summary><p>No. The water is already soft, and no shower filter can soften water anyway; that takes a different machine under the sink. EYVA takes out the disinfectant and the grit, and makes the water slightly more acidic, the side your hair is naturally on.</p></details>
       <details><summary>Is it a shower filter?</summary><p>Yes. EYVA is a shower head with two replaceable parts inside — EYVA Purify in the handle and EYVA Care in the head. We call it the step before your shampoo, because that's where it sits in your routine.</p></details>
       <details><summary>Will it fit my shower?</summary><p>It's designed to fit the shower hose you already have. Nothing is plumbed or installed — you unscrew your current head and screw EYVA on by hand. We'll confirm the fitting on the final unit before it goes on sale.</p></details>
-      <details><summary>Will it make the water softer?</summary><p>It makes the water feel softer on your hair and skin. Two sediment layers catch rust and particles from the pipes, and carbon, twice, takes up chlorine. The dissolved minerals in water pass through any shower head, this one included.</p></details>
       <details><summary>Does it help with hair loss?</summary><p>No. EYVA doesn't treat hair loss or any condition. If your hair loss worries you, please see a doctor or a dermatologist.</p></details>
       <details><summary>How often do I change the refills?</summary><p>Both parts are designed for sixty days. You change them yourself, by hand, in under a minute. If you choose refills every eight weeks, the next pair arrives before you need it, and we remind you.</p></details>
       <details><summary>What if I feel nothing?</summary><p>Send it back within sixty days of receiving it, used, and we refund the full price. You pay the return postage; that is the only cost. Reply to your order email or message on WhatsApp and we tell you where to send it.</p></details>
@@ -657,10 +671,10 @@ footer .legal{grid-column:1/-1;margin-top:10px;font-size:13px;line-height:1.5;co
       <details><summary>When can I buy it?</summary><p>Once the UAE conformity certificate is issued. The waitlist hears first, and the launch price is held for the waitlist.</p></details>
       <details><summary>Where is the lab result?</summary><p>An independent laboratory report is planned. When we have it, we'll publish what the water showed here, in full, in this answer.</p></details>
       <details><summary>Can I travel with it?</summary><p>Yes. It unscrews by hand and fits most standard shower hoses. Let it dry before you pack it.</p></details>
-      <details><summary>Why has my hair changed since I moved to Dubai?</summary><p>It wasn't your shampoo. It was the water. The water here starts as the sea. The salt is taken out, it travels and sits in tanks before it reaches your building, and it is treated to be safe. Safe is not the same as soft. EYVA is the step in between.</p></details>
-      <details><summary>Does a vitamin C shower head help with hard water hair?</summary><p>EYVA makes the water feel softer on your hair and skin. Two sediment layers catch rust and particles from the pipes, carbon, twice, takes up chlorine, and the vitamin C disc, last, neutralises chlorine. It doesn't change the minerals dissolved in the water: they pass through any shower head, this one included. Results vary with hair, skin and water.</p></details>
-      <details><summary>Is Dubai tap water bad for hair and skin?</summary><p>No. The water here is treated to be safe, and it is. Safe is not the same as soft. It starts as the sea, the salt is taken out, and it sits in tanks before it reaches your building. You feel it in your hair. You feel it on your skin. EYVA is the step in between.</p></details>
-      <details><summary>What is the difference between a shower filter and a water softener?</summary><p>A water softener changes the minerals dissolved in the water. EYVA doesn't: the dissolved minerals pass through any shower head, this one included. In its two parts, two sediment layers catch rust and particles from the pipes, and carbon, twice, takes up chlorine. It makes the water feel softer on your hair and skin.</p></details>
+      <details><summary>Why has my hair changed since I moved to Dubai?</summary><p>It wasn't your shampoo. It was the water. The water here starts as the sea. The salt is taken out, a disinfectant is added so it gets through the pipes, and it sits in the tank on your roof. It isn't hard water; it's on the alkaline side, and your hair is naturally on the acidic side. EYVA is the step in between.</p></details>
+      <details><summary>Does a vitamin C shower head help with Dubai water?</summary><p>Dubai's water isn't hard: it's on the alkaline side, and it carries a disinfectant. In EYVA, carbon, twice, takes out the disinfectant, two sediment layers catch the grit, and the vitamin C, last, makes the water slightly more acidic, the side your hair is naturally on. It doesn't change the minerals dissolved in the water. Results vary with hair, skin and water.</p></details>
+      <details><summary>Is Dubai tap water bad for hair and skin?</summary><p>It isn't bad. It's on the wrong side for hair. It starts as the sea, the salt is taken out, a disinfectant is added so it gets through the pipes, and it sits in the tank on your roof. It's on the alkaline side; your hair is naturally on the acidic side. You feel it in your hair. You feel it on your skin. EYVA is the step in between.</p></details>
+      <details><summary>What is the difference between a shower filter and a water softener?</summary><p>A water softener changes the minerals dissolved in the water. EYVA doesn't: the dissolved minerals pass through any shower head, this one included. In its two parts, two sediment layers catch rust and particles from the pipes. It takes out the disinfectant and the grit, and makes the water slightly more acidic, the side your hair is naturally on.</p></details>
     </div>
     <div class="ask split">
       <div class="reveal">
@@ -759,8 +773,8 @@ document.querySelectorAll('a[data-wa-link]').forEach(function(a){ a.href=WA_LINK
     '<span class="eyebrow">You’re on the waitlist</span>'+
     '<h3 style="margin-top:14px" tabindex="-1">Thank you, <span class="first"></span>.</h3>'+
     '<p>Here is what I wish someone had told me when I moved here.</p>'+
-    '<p>The water here started as the sea. The salt was taken out. It sat in tanks. It was treated to be safe — and it is. Safe is not the same as soft. That is why the shampoo was never the problem.</p>'+
-    '<p>What EYVA does: it makes the water feel softer on your hair and skin. What it does not do: it doesn’t change the minerals dissolved in the water, and it doesn’t treat hair loss.</p>'+
+    '<p>The water here started as the sea. The salt was taken out, and a disinfectant was added so it gets through the pipes. It sat in the tank on your roof. It isn’t hard; it’s on the alkaline side, and your hair is on the acidic side. That is why the shampoo was never the problem.</p>'+
+    '<p>What EYVA does: it takes out the disinfectant and the grit, and makes the water slightly more acidic, the side your hair is naturally on. What it does not do: it doesn’t change the minerals dissolved in the water, and it doesn’t treat hair loss.</p>'+
     '<p class="before-intro">Before it arrives, write this down. Keep it. At sixty days, read it again.</p>'+
     '<div class="beforenote">'+
       '<div class="field"><label for="bHair">My hair this week</label><textarea id="bHair" placeholder="How it feels after washing, how it combs, what you put in it"></textarea></div>'+
