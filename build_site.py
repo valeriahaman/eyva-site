@@ -20,6 +20,8 @@ ADDRESS = "FDBC5419, Compass Building, Al Shohada Road, Al Hamra Industrial Zone
 LICENCE = "45040421"
 EMAIL = "val@eyva.me"
 UPDATED = "26 November 2026"
+# Cloudflare Web Analytics site token (Cloudflare dashboard > Web Analytics > eyva.me). Not a secret: it is public in the page.
+CF_BEACON_TOKEN = "PASTE_TOKEN_HERE"
 
 html = REF.read_text(encoding="utf-8")
 
@@ -144,6 +146,10 @@ SEND_SCRIPT = r"""
 </script>
 </body>"""
 index = must(r"</body>", SEND_SCRIPT, index)
+
+# Cloudflare Web Analytics: cookieless page-view counts, just before </body>.
+BEACON = '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "' + CF_BEACON_TOKEN + '"}\'></script>'
+index = must(r"</body>", BEACON + "\n</body>", index)
 
 # Instagram line under the founder's signature.
 index = must(r'(<p class="sig">Val, founder</p>)',
