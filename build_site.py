@@ -20,8 +20,9 @@ ADDRESS = "FDBC5419, Compass Building, Al Shohada Road, Al Hamra Industrial Zone
 LICENCE = "45040421"
 EMAIL = "val@eyva.me"
 UPDATED = "26 November 2026"
-# Cloudflare Web Analytics site token (Cloudflare dashboard > Web Analytics > eyva.me). Not a secret: it is public in the page.
-CF_BEACON_TOKEN = "PASTE_TOKEN_HERE"
+PRIVACY_UPDATED = "8 December 2026"
+# Google Analytics 4 measurement ID (public: it appears in the page).
+GA_MEASUREMENT_ID = "G-R1WX19BZFY"
 
 html = REF.read_text(encoding="utf-8")
 
@@ -38,6 +39,12 @@ index = html
 
 # Head comment: say what this file is.
 index = must(r"<!--.*?-->", "<!-- eyva.me — built by eyva-site/build_site.py from Brand/reference-briefs/eyva-landing-founder-preview.html. Edit the reference, not this file. -->", index, flags=re.S)
+
+# Google Analytics 4: the gtag snippet at the top of <head>.
+GA_HEAD = ('<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID + '"></script>\n'
+           "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+           "gtag('js',new Date());gtag('config','" + GA_MEASUREMENT_ID + "');</script>")
+index = must(r"<head>", "<head>\n" + GA_HEAD, index)
 
 # Canonical + description for search.
 index = must(r"<title>", '<link rel="canonical" href="https://eyva.me/">\n<meta name="description" content="EYVA is a shower filter head for Dubai and the UAE: seven layers — carbon, sediment, vitamin C — designed in Dubai, made in Korea. The step before your shampoo. Join the waitlist and hear from Val first.">\n<meta name="keywords" content="shower filter Dubai, shower filter head, filtered shower head, vitamin C shower head, vitamin C shower filter, shower head filter UAE, vitamin C shower head Dubai, shower water Dubai hair, EYVA">\n<title>', index)
@@ -78,7 +85,7 @@ index = must(
     "    var friend=document.getElementById('fFriend');\n"
     "    var btn=form.querySelector('button[type=submit]'); btn.disabled=true;\n"
     "    window.eyvaSend('/api/join',{name:nameIn.value.trim(),email:contact.value.trim(),colour:chosen?chosen.textContent.trim():'',friend:friend?friend.value.trim():'',consent:true,source:'form'})\n"
-    "      .then(function(){ showThanks(nameIn.value.trim().split(/\\s+/)[0]); })\n"
+    "      .then(function(){ if(window.gtag) window.gtag('event','waitlist_signup'); showThanks(nameIn.value.trim().split(/\\s+/)[0]); })\n"
     "      .catch(function(){ btn.disabled=false; err.textContent='Something went wrong on our side. Please email ' + 'val@eyva.me' + ' and Val adds you by hand.'; });",
     index)
 index = must(r"// Nothing is sent or stored\. The panel's words live here, not in the page, until she joins\.",
@@ -105,6 +112,7 @@ SEND_SCRIPT = r"""
       if(!EMAIL_RE.test(v)){ inp.setAttribute('aria-invalid','true'); inp.focus(); note.textContent='Please add an email Val can write to.'; return; }
       inp.removeAttribute('aria-invalid'); hb.disabled=true;
       window.eyvaSend('/api/join',{email:v,consent:true,source:'hero'}).then(function(){
+        if(window.gtag) window.gtag('event','waitlist_signup');
         hero.style.display='none'; note.textContent='You’re on the waitlist. Val writes.';
       }).catch(function(){ hb.disabled=false; note.textContent='Something went wrong on our side. Please email val@eyva.me.'; });
     });
@@ -146,10 +154,6 @@ SEND_SCRIPT = r"""
 </script>
 </body>"""
 index = must(r"</body>", SEND_SCRIPT, index)
-
-# Cloudflare Web Analytics: cookieless page-view counts, just before </body>.
-BEACON = '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "' + CF_BEACON_TOKEN + '"}\'></script>'
-index = must(r"</body>", BEACON + "\n</body>", index)
 
 # Instagram line under the founder's signature.
 index = must(r'(<p class="sig">Val, founder</p>)',
@@ -208,7 +212,7 @@ LEGAL_CSS = """
 </style>
 """
 
-def page(title, slug, description, body):
+def page(title, slug, description, body, updated=UPDATED):
     return f"""<!DOCTYPE html>
 <!-- eyva.me/{slug} — built by eyva-site/build_site.py; the words live in that script. -->
 <html lang="en">
@@ -229,7 +233,7 @@ def page(title, slug, description, body):
   <div class="wrap">
     <span class="eyebrow">EYVA</span>
     <h1>{title}</h1>
-    <p class="updated">Last updated {UPDATED}.</p>
+    <p class="updated">Last updated {updated}.</p>
 {body}
   </div>
 </section>
@@ -273,10 +277,10 @@ PRIVACY = f"""
     <p>To tell you when EYVA goes on sale, to hold the launch price for you, and to send you the short notes Val writes along the way. That's all.</p>
 
     <h2>Where it lives</h2>
-    <p>Your entry is stored by {COMPANY} on Cloudflare's servers, and a copy arrives in our mailbox at <a href="mailto:{EMAIL}">{EMAIL}</a>. When the shop opens, the waitlist moves to our shop platform so your launch price can be applied to your order. Nobody else has access.</p>
+    <p>Your entry is stored by {COMPANY} on Cloudflare's servers, and a copy arrives in our mailbox at <a href="mailto:{EMAIL}">{EMAIL}</a>. When the shop opens, the waitlist moves to our shop platform so your launch price can be applied to your order. As a backup, entries are also kept in a private Google Sheet only we can open.</p>
 
     <h2>Cookies</h2>
-    <p>This site sets no tracking cookies and runs no advertising pixels. If that changes, this page will say so before it does.</p>
+    <p>We use Google Analytics to see how many people visit and which links bring them here. It sets cookies in your browser to do that, and Google keeps the counts for us. We don't sell that data or share it with anyone else.</p>
 
     <h2>Your choices</h2>
     <p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a> at any time to see what we hold about you, change it, or have it deleted. To stop hearing from us, reply to any email with a word.</p>
@@ -286,7 +290,7 @@ PRIVACY = f"""
 """
 
 (OUT / "terms.html").write_text(page("Terms", "terms", "EYVA terms: who we are, the waitlist, the launch price, sixty days, refills.", TERMS), encoding="utf-8")
-(OUT / "privacy.html").write_text(page("Privacy", "privacy", "EYVA privacy: what the waitlist form collects, what it is used for, where it lives, your choices.", PRIVACY), encoding="utf-8")
+(OUT / "privacy.html").write_text(page("Privacy", "privacy", "EYVA privacy: what the waitlist form collects, what it is used for, where it lives, your choices.", PRIVACY, PRIVACY_UPDATED), encoding="utf-8")
 
 # ------------------------------------------------------------------- assets
 (OUT / "assets").mkdir(exist_ok=True)

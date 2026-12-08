@@ -2,6 +2,8 @@
 <!-- eyva.me — built by eyva-site/build_site.py from Brand/reference-briefs/eyva-landing-founder-preview.html. Edit the reference, not this file. -->
 <html lang="en">
 <head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R1WX19BZFY"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R1WX19BZFY');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://eyva.me/">
@@ -823,7 +825,7 @@ document.querySelectorAll('a[data-wa-link]').forEach(function(a){ a.href=WA_LINK
     var friend=document.getElementById('fFriend');
     var btn=form.querySelector('button[type=submit]'); btn.disabled=true;
     window.eyvaSend('/api/join',{name:nameIn.value.trim(),email:contact.value.trim(),colour:chosen?chosen.textContent.trim():'',friend:friend?friend.value.trim():'',consent:true,source:'form'})
-      .then(function(){ showThanks(nameIn.value.trim().split(/\s+/)[0]); })
+      .then(function(){ if(window.gtag) window.gtag('event','waitlist_signup'); showThanks(nameIn.value.trim().split(/\s+/)[0]); })
       .catch(function(){ btn.disabled=false; err.textContent='Something went wrong on our side. Please email ' + 'val@eyva.me' + ' and Val adds you by hand.'; });
   });
 })();
@@ -905,6 +907,7 @@ document.querySelectorAll('a[data-wa-link]').forEach(function(a){ a.href=WA_LINK
       if(!EMAIL_RE.test(v)){ inp.setAttribute('aria-invalid','true'); inp.focus(); note.textContent='Please add an email Val can write to.'; return; }
       inp.removeAttribute('aria-invalid'); hb.disabled=true;
       window.eyvaSend('/api/join',{email:v,consent:true,source:'hero'}).then(function(){
+        if(window.gtag) window.gtag('event','waitlist_signup');
         hero.style.display='none'; note.textContent='You’re on the waitlist. Val writes.';
       }).catch(function(){ hb.disabled=false; note.textContent='Something went wrong on our side. Please email val@eyva.me.'; });
     });
@@ -944,6 +947,5 @@ document.querySelectorAll('a[data-wa-link]').forEach(function(a){ a.href=WA_LINK
   }
 })();
 </script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "PASTE_TOKEN_HERE"}'></script>
 </body>
 </html>
