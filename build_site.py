@@ -85,8 +85,12 @@ index = must(
     "    var friend=document.getElementById('fFriend');\n"
     "    var btn=form.querySelector('button[type=submit]'); btn.disabled=true;\n"
     "    window.eyvaSend('/api/join',{name:nameIn.value.trim(),email:contact.value.trim(),colour:chosen?chosen.textContent.trim():'',friend:friend?friend.value.trim():'',consent:true,source:'form'})\n"
-    "      .then(function(){ if(window.gtag) window.gtag('event','waitlist_signup'); showThanks(nameIn.value.trim().split(/\\s+/)[0]); })\n"
-    "      .catch(function(){ btn.disabled=false; err.textContent='Something went wrong on our side. Please email ' + 'val@eyva.me' + ' and Val adds you by hand.'; });",
+    "      .then(function(){\n"
+    "        // Saved. Nothing after this point may show the error: if the panel fails, a plain line says so instead.\n"
+    "        try{ showThanks(nameIn.value.trim().split(/\\s+/)[0]); }\n"
+    "        catch(e){ if(!form.hidden){ var ok=document.createElement('p'); ok.textContent='You’re on the waitlist. Val writes.'; form.hidden=true; form.parentNode.insertBefore(ok, form.nextSibling); } }\n"
+    "        try{ if(window.gtag) window.gtag('event','waitlist_signup'); }catch(e){}\n"
+    "      }, function(){ btn.disabled=false; err.textContent='Something went wrong on our side. Please email ' + 'val@eyva.me' + ' and Val adds you by hand.'; });",
     index)
 index = must(r"// Nothing is sent or stored\. The panel's words live here, not in the page, until she joins\.",
              "// The entry is sent to /api/join (saved, and emailed to Val) before the panel shows.", index)
@@ -98,8 +102,10 @@ SEND_SCRIPT = r"""
   window.eyvaSend=function(path,data){
     data.page=location.pathname; data.hp=(document.getElementById('hpField')||{}).value||'';
     return fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-      .then(function(r){ if(!r.ok) throw new Error('bad status '+r.status); return r.json(); });
+      .then(function(r){ if(!r.ok) throw new Error('bad status '+r.status); });
   };
+  // Each form below passes two functions to .then(saved, failed): the error text shows only when the
+  // request itself fails (network error or non-OK status), never because of something after a save.
   var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   // Hero: email only. Afterwards the small line under the box carries the thank-you.
@@ -112,9 +118,9 @@ SEND_SCRIPT = r"""
       if(!EMAIL_RE.test(v)){ inp.setAttribute('aria-invalid','true'); inp.focus(); note.textContent='Please add an email Val can write to.'; return; }
       inp.removeAttribute('aria-invalid'); hb.disabled=true;
       window.eyvaSend('/api/join',{email:v,consent:true,source:'hero'}).then(function(){
-        if(window.gtag) window.gtag('event','waitlist_signup');
         hero.style.display='none'; note.textContent='You’re on the waitlist. Val writes.';
-      }).catch(function(){ hb.disabled=false; note.textContent='Something went wrong on our side. Please email val@eyva.me.'; });
+        try{ if(window.gtag) window.gtag('event','waitlist_signup'); }catch(e){}
+      }, function(){ hb.disabled=false; note.textContent='Something went wrong on our side. Please email val@eyva.me.'; });
     });
   }
 
@@ -130,7 +136,7 @@ SEND_SCRIPT = r"""
       window.eyvaSend('/api/salon',{name:n.value.trim(),salon:s.value.trim(),contact:c.value.trim(),source:'salon'}).then(function(){
         var p=document.createElement('p'); p.className='letter'; p.innerHTML='<h3>Thank you.</h3><p style="margin-top:12px">Val will write when the first units exist.</p>';
         salon.style.display='none'; salon.parentNode.insertBefore(p, salon.nextSibling);
-      }).catch(function(){ sb.disabled=false; c.setAttribute('aria-invalid','true'); });
+      }, function(){ sb.disabled=false; c.setAttribute('aria-invalid','true'); });
     });
   }
 
@@ -147,7 +153,7 @@ SEND_SCRIPT = r"""
       window.eyvaSend('/api/ask',{name:n.value.trim(),email:m.value.trim(),message:t.value.trim(),source:'ask'}).then(function(){
         var p=document.createElement('div'); p.className='letter'; p.innerHTML='<h3>Thank you.</h3><p style="margin-top:12px">Val reads every message herself and writes back.</p>';
         ask.style.display='none'; ask.parentNode.insertBefore(p, ask.nextSibling);
-      }).catch(function(){ ab.disabled=false; er.textContent='Something went wrong on our side. Please email val@eyva.me.'; });
+      }, function(){ ab.disabled=false; er.textContent='Something went wrong on our side. Please email val@eyva.me.'; });
     });
   }
 })();
