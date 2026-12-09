@@ -3,7 +3,7 @@
 // Also sends Val a short daily summary at 09:00 (Dubai) once setup() has been run once.
 
 var TOKEN = "eyva-2026-sheet";          // must match SHEET_TOKEN on the site
-var SUMMARY_TO = "val@eyva.me";
+var SUMMARY_TO = "valeriahaman@gmail.com";
 var SHEET_ID = "1im-Ut5ai3xDiW1mqzutKK1nzqWUZCsEo9HmPz6QYsCY";   // the EYVA waitlist sheet
 
 function doPost(e) {
